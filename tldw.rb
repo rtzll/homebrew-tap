@@ -5,23 +5,23 @@
 class Tldw < Formula
   desc "Too Long; Didn't Watch - YouTube video summarizer (CLI + MCP)"
   homepage "https://github.com/rtzll/tldw"
-  version "0.29.2"
+  version "0.30.0"
 
   depends_on "ffmpeg"
   depends_on "yt-dlp"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/rtzll/tldw/releases/download/v0.29.2/tldw_0.29.2_darwin_amd64.tar.gz"
-      sha256 "f8dbb7cb9a5454221afebea67b2b3565dc590fb5d30b02948a82b324819a0722"
+      url "https://github.com/rtzll/tldw/releases/download/v0.30.0/tldw_0.30.0_darwin_amd64.tar.gz"
+      sha256 "9d77d68f3df07eaf017caaf3df127101241c6f17f53e3b69e15de8a7e0102ea1"
 
       define_method(:install) do
         bin.install "tldw"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/rtzll/tldw/releases/download/v0.29.2/tldw_0.29.2_darwin_arm64.tar.gz"
-      sha256 "56ca2d6be0633d4b23c1728c7ff87fa77f9e779e9456a2040a57bfe3a0e36fab"
+      url "https://github.com/rtzll/tldw/releases/download/v0.30.0/tldw_0.30.0_darwin_arm64.tar.gz"
+      sha256 "d26b6bea8f5b02fab03657be67ce8824100daadc2839c36da90a9c2271c9024d"
 
       define_method(:install) do
         bin.install "tldw"
@@ -31,15 +31,15 @@ class Tldw < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/rtzll/tldw/releases/download/v0.29.2/tldw_0.29.2_linux_amd64.tar.gz"
-      sha256 "b2bf38ba5c986a9059756f1b48f664922821e3580156318f620eeb1e517e32a1"
+      url "https://github.com/rtzll/tldw/releases/download/v0.30.0/tldw_0.30.0_linux_amd64.tar.gz"
+      sha256 "0b09a795d69a53a9096a1f7ddcc457d5748bcdadc907e72a14feb584bae9db2e"
       define_method(:install) do
         bin.install "tldw"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/rtzll/tldw/releases/download/v0.29.2/tldw_0.29.2_linux_arm64.tar.gz"
-      sha256 "0d91a44a4b1e02397bdf6880680a1d4158f2d93ca138d51a4168bf9cc99b75ab"
+      url "https://github.com/rtzll/tldw/releases/download/v0.30.0/tldw_0.30.0_linux_arm64.tar.gz"
+      sha256 "71b088b951267bdcc9146cc8d70efac976d71e1255c8553800a6bb79b22a3440"
       define_method(:install) do
         bin.install "tldw"
       end

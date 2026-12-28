@@ -1,0 +1,36 @@
+name: Test git-sap
+on:
+  push:
+    branches: [main]
+    paths: [git-sap.rb, .github/workflows/git-sap.yml]
+  pull_request:
+    paths: [git-sap.rb, .github/workflows/git-sap.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install from the checked-out tap
+        run: |
+          brew tap rtzll/tap "$GITHUB_WORKSPACE"
+          brew install rtzll/tap/git-sap
+      - run: brew style rtzll/tap/git-sap
+      - run: brew audit --strict --formula rtzll/tap/git-sap
+      - run: brew test rtzll/tap/git-sap
+      - name: Check Git discovery and uninstall
+        run: |
+          git sap --version
+          MANPAGER="cat" git sap --help > "$RUNNER_TEMP/sap.1"
+          grep -q 'GIT-SAP(1)' "$RUNNER_TEMP/sap.1"
+          brew uninstall rtzll/tap/git-sap

@@ -1,8 +1,8 @@
 class GitSap < Formula
   desc "Create lightweight Git worktrees with APFS copy-on-write"
   homepage "https://github.com/rtzll/sap"
-  url "https://github.com/rtzll/sap/releases/download/v0.3.2/git-sap-0.3.2-macos-arm64.tar.gz"
-  sha256 "e3ceabed8e0c1535b060b8a10cde2739d25deb4bad25e026aef34498ee3d9ac2"
+  url "https://github.com/rtzll/sap/releases/download/v0.4.0/git-sap-0.4.0-macos-arm64.tar.gz"
+  sha256 "2518d5c6ad38f4e7f65e6f91fce2aecdec902f2fe191341d1f2401f076df60e5"
   license "MIT"
 
   depends_on arch: :arm64
